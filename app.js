@@ -734,12 +734,13 @@
     var r = L.starR * 0.78;
     var gap = r * 2.4;
     var starW = gap * 5 + r * 2;
-    var tw = Math.min(W - pad * 2, ctx.measureText(titel).width + 30 * s + starW + 16 * s);
+    var hx = Math.max(pad, 84);
+    var tw = Math.min(W - hx - pad, ctx.measureText(titel).width + 30 * s + starW + 16 * s);
     var ph = 40 * s;
-    rr(pad, pad, tw, ph, ph / 2, 'rgba(255,250,243,0.9)');
-    textFit(titel, pad + 16 * s + ctx.measureText(titel).width / 2, pad + ph / 2,
+    rr(hx, pad, tw, ph, ph / 2, 'rgba(255,250,243,0.9)');
+    textFit(titel, hx + 16 * s + ctx.measureText(titel).width / 2, pad + ph / 2,
       tw - starW - 34 * s, fs, COL.ink, 800);
-    var x0 = pad + tw - starW + r;
+    var x0 = hx + tw - starW + r;
     for (var i = 0; i < 6; i++) {
       stjarna(x0 + i * gap, pad + ph / 2, r, i < G.stjarnor);
     }
