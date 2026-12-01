@@ -29,6 +29,11 @@
     font-size: 12px; color: #3f3a34; text-decoration: none;
     background: rgba(255,250,243,.8); border-radius: 8px; padding: 2px 6px; z-index: 3;
   }
+
+  .rostkredit { position:fixed; right:8px; bottom:6px; max-width:44vw; font:11px/1.35 "Trebuchet MS",Verdana,sans-serif;
+    color:#4a3f39; opacity:.55; text-align:right; z-index:40; }
+  .rostkredit a { color:inherit; }
+  @media (max-width:520px){ .rostkredit { font-size:10px; max-width:52vw; } }
 </style>
 </head>
 <body>
@@ -40,5 +45,6 @@
 <script src="ljud/rosten.js"></script>
 <script src="sma-ljud.js"></script>
 <script src="app.js"></script>
+<p class="rostkredit"><a href="larare.html#rosten">Röst: OmniVoice (k2-fsa, CC BY-NC) · Higgs Materials/Boson AI · Meta Llama 3</a></p>
 </body>
 </html>
