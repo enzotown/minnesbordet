@@ -753,7 +753,7 @@
       else if (G.phase === 'ratt') { meddelande = 'RÄTT!'; col = '#3f7a68'; }
       if (meddelande) {
         var ms = Math.round(15 * s);
-        var mw = Math.min(W - pad * 2, 380 * s);
+        var mw = Math.min(W - Math.max(pad, 84) * 2, 380 * s);   // fritt från Kottens hörn (80 × 80)
         var my = pad + ph + 20 * s;
         rr(W / 2 - mw / 2, my - 15 * s, mw, 30 * s, 15 * s,
           G.phase === 'gissar' ? 'rgba(74,63,57,0.78)' : 'rgba(255,250,243,0.85)');
