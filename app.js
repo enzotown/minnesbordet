@@ -832,14 +832,15 @@
   }
 
   function drawFest(t) {
-      var pw = Math.min(W - 32, 540), ph = Math.min(160, L.trayH * 0.66);
+      /* rutan är så hög att knappen ryms under texten (annars låg knappen över texten) */
+      var pw = Math.min(W - 32, 540), ph = Math.max(Math.min(160, L.trayH * 0.66), 156);
       var px = W / 2 - pw / 2, py = L.trayTop - ph - 10;
       rr(px + 5, py + 8, pw, ph, 26, 'rgba(30,46,40,0.20)');
       rr(px, py, pw, ph, 26, COL.cream);
-      textFit('Sex rundor! Nu är det fest!', W / 2, py + ph * 0.24, pw - 34, Math.round(pw * 0.072), COL.ink, 800);
-      textFit('Lägg sakerna var du vill. Tryck för att höra namnet.', W / 2, py + ph * 0.46, pw - 30, Math.round(pw * 0.042), COL.muted, 700);
+      textFit('Sex rundor! Nu är det fest!', W / 2, py + ph * 0.19, pw - 34, Math.round(pw * 0.062), COL.ink, 800);
+      textFit('Lägg sakerna var du vill. Tryck för att höra namnet.', W / 2, py + ph * 0.40, pw - 30, Math.round(pw * 0.040), COL.muted, 700);
 
-      var r = clamp(ph * 0.23, 28, 44);
+      var r = clamp(ph * 0.20, 28, 40);
       var cx = px + 26 + r, cy = py + ph - r - 14;
       var pul = 1 + 0.035 * Math.sin(t * 6.2);
       circ(cx, cy, r * pul, COL.coral);
